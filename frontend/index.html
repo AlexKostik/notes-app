@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Мои заметки</title>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="menu">
+      <h1>Мои Заметки</h1>
+      <button id="newNoteBtn">Новая Заметка</button>
+
+      <h2>Теги</h2>
+      <ul class="tags" id="tags">
+        <li data-tag="Все" class="active">Все</li>
+        <li data-tag="Идеи">Идеи</li>
+        <li data-tag="Личное">Личное</li>
+        <li data-tag="Работа">Работа</li>
+        <li data-tag="Список покупок">Список покупок</li>
+      </ul>
+    </div>
+
+    <div class="main">
+      <div class="search__box">
+        <input type="text" id="searchInput" placeholder="Поиск">
+        <button id="searchBtn">🔍</button>
+      </div>
+
+      <div class="form__container" id="noteForm">
+        <input type="text" id="noteTitle" placeholder="Название">
+        <input type="date" id="noteDate">
+        <select id="noteTag">
+          <option value="Идеи">Идеи</option>
+          <option value="Личное">Личное</option>
+          <option value="Работа">Работа</option>
+          <option value="Список покупок">Список покупок</option>
+        </select>
+        <button id="saveNoteBtn">Сохранить</button>
+      </div>
+
+      <div id="notesList" class="notes__list"></div>
+    </div>
+  </div>
+  <script src="./script.js" defer></script>
+</body>
+</html>
