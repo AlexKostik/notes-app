@@ -17,7 +17,7 @@ export function createNote(dto) {
     const newNote = {
         id: idCounter++,
         title: dto.title,
-        tag: dto.tag, // строка
+        tag: dto.tag,
         updatedAt: new Date().toISOString().split('T')[0] // YYYY-MM-DD
     };
     notes.push(newNote);

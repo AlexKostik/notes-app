@@ -11,8 +11,8 @@ let notes = [];
 
 async function fetchNotes() {
   try {
-    const res = await fetch(API_URL);
-    if (!res.ok) throw new Error('Network response was not ok');
+    const res = await fetch(API_URL, { method: 'GET' });
+    if (!res.ok) throw new Error('Что-то пошло не так:');
     const data = await res.json();
     return data;
   } catch (error) {
@@ -36,18 +36,24 @@ function renderNotes(filterTag = 'Все', searchQuery = '') {
       notesList.appendChild(div);
     });
 
-  document.querySelectorAll('.delete-btn').forEach(btn => {
+    document.querySelectorAll('.delete-btn').forEach(btn => {
     btn.addEventListener('click', async e => {
-      const id = e.target.dataset.id;
+      const id = Number(e.target.dataset.id);
       try {
-        const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
-        if (!res.ok) throw new Error('Не удалось удалить заметку');
-        const idx = notes.findIndex(n => String(n.id) === String(id));
-        if (idx !== -1) notes.splice(idx, 1);
-        renderNotes(getActiveTag(), searchInput.value);
-      } catch (err) {
-        console.error('Ошибка при удалении заметки:', err);
-        alert('Не удалось удалить заметку');
+      const res = await fetch(API_URL, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+      });
+      if (!res.ok) {
+        console.log('Не удалось удалить заметку');
+        return;
+      }
+      const idx = notes.findIndex(i => i.id === id)
+      notes.splice(idx, 1);
+      renderNotes(getActiveTag(), searchInput.value);
+    } catch (error) {
+      console.log('Ошибка при удалении заметки:', error);
       }
     });
   });
@@ -57,7 +63,7 @@ newNoteBtn.addEventListener('click', () => {
   noteForm.style.display = noteForm.style.display === 'block' ? 'none' : 'block';
 });
 
-fetchNotes()
+fetchNotes() 
   .then(data => {
     notes = data.map(note => ({
       id: note.id,
